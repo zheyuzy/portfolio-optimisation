@@ -31,3 +31,7 @@ pip install -r requirements.txt
 - **RMT denoising** (Laloux et al., 2000; Marchenko-Pastur) — replaces noise eigenvalues of the correlation matrix with their average before optimising.
 - **Almgren-Chriss / square-root impact costs** — trade cost grows with √(size/ADV), so rebalances are charged what a desk would actually pay.
 - **Block-bootstrap Sharpe confidence intervals** — point estimates without intervals are marketing.
+
+## BTC sidekick (Deribit)
+
+`btc_sidekick/crypto_portfolio.py` runs the same walk-forward comparison on a crypto basket (BTC/ETH/SOL from Deribit perp data): HRP vs equal weight vs RMT-denoised minimum variance, rebalanced monthly, with Almgren-Chriss square-root impact costs scaled to crypto ADV and bootstrap Sharpe intervals. Crypto's fat tails and 24/7 trading are exactly where naive Markowitz breaks first.
