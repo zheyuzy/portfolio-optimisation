@@ -22,3 +22,12 @@ errors, revisions and survivorship bias, and it is not point-in-time.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+## Robust allocation and real costs
+
+`portfolio_optimisation/advanced.py` adds what separates a classroom optimiser from a usable one:
+
+- **HRP (López de Prado, 2016)** — hierarchical risk parity: clusters assets by correlation and allocates by inverse cluster variance, avoiding the error-maximising matrix inversion of Markowitz.
+- **RMT denoising** (Laloux et al., 2000; Marchenko-Pastur) — replaces noise eigenvalues of the correlation matrix with their average before optimising.
+- **Almgren-Chriss / square-root impact costs** — trade cost grows with √(size/ADV), so rebalances are charged what a desk would actually pay.
+- **Block-bootstrap Sharpe confidence intervals** — point estimates without intervals are marketing.
